@@ -1,0 +1,13 @@
+! Open Adblocker — curated YouTube network rules
+! Conservative by design: only ad-telemetry / ad-serving endpoints that are
+! safe to cut without breaking video playback. In-player ad breaks are
+! handled by youtube.js + cosmetic rules instead.
+||youtube.com/api/stats/ads^
+||youtube.com/api/stats/delayplay^
+||youtube.com/pagead/^
+||youtube.com/ptracking^
+||youtube.com/pcs/activeview^
+||youtube.com/youtubei/v1/log_event^
+||youtube.com/get_midroll_info^
+||youtube.com/error_204^
+||youtube.com/csi_204^

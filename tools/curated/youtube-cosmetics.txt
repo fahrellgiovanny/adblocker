@@ -1,0 +1,20 @@
+! Open Adblocker — curated YouTube cosmetic rules
+www.youtube.com##ytd-display-ad-renderer
+www.youtube.com##ytd-ad-slot-renderer
+www.youtube.com##ytd-in-feed-ad-layout-renderer
+www.youtube.com##ytd-banner-promo-renderer
+www.youtube.com##ytd-statement-banner-renderer
+www.youtube.com##ytd-promoted-sparkles-web-renderer
+www.youtube.com##ytd-promoted-video-renderer
+www.youtube.com##ytd-adsale-info-renderer
+www.youtube.com##yt-mealbar-promo-renderer
+www.youtube.com##ytd-primetime-promo-renderer
+www.youtube.com##masthead-ad
+www.youtube.com##ytd-rich-item-renderer:has(ytd-display-ad-renderer)
+www.youtube.com##ytd-popup-container tp-yt-paper-dialog:has(yt-mealbar-promo-renderer)
+www.youtube.com##.ytp-ad-overlay-container
+www.youtube.com##.ytp-ad-text-overlay
+www.youtube.com##.ytp-ad-message-container
+m.youtube.com##ytm-promoted-video-renderer
+m.youtube.com##.companion-ad-container
+music.youtube.com##ytmusic-mealbar-promo-renderer

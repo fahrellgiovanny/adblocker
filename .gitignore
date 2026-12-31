@@ -1,0 +1,10 @@
+# build cache (downloaded filter lists)
+.cache/
+
+# local test artifacts
+*.log
+
+.DS_Store
+
+# Chrome's internal indexed-ruleset cache (generated when the extension is loaded)
+extension/_metadata/

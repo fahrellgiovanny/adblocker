@@ -1,0 +1,129 @@
+{
+  "manifest_version": 3,
+  "name": "Open Adblocker",
+  "version": "0.1.0",
+  "description": "Open-source ad, tracker and malware blocker for Chromium browsers. Filters compiled from EasyList, EasyPrivacy, StevenBlack hosts and URLhaus. No ads, no telemetry about you, minimal permissions.",
+  "minimum_chrome_version": "121",
+  "author": "Open Adblocker contributors",
+  "homepage_url": "https://github.com/fahrellgiovanny/adblocker",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "activeTab",
+    "webNavigation"
+  ],
+  "host_permissions": [],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open Adblocker",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "css": [
+        "css/element-hiding.css"
+      ],
+      "js": [
+        "cosmetics.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*"
+      ],
+      "js": [
+        "cosmetics.js",
+        "youtube.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "data/*"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "youtube",
+        "enabled": true,
+        "path": "rules/youtube.json"
+      },
+      {
+        "id": "easylist_1",
+        "enabled": true,
+        "path": "rules/easylist_1.json"
+      },
+      {
+        "id": "easylist_2",
+        "enabled": true,
+        "path": "rules/easylist_2.json"
+      },
+      {
+        "id": "easyprivacy_1",
+        "enabled": true,
+        "path": "rules/easyprivacy_1.json"
+      },
+      {
+        "id": "easyprivacy_2",
+        "enabled": true,
+        "path": "rules/easyprivacy_2.json"
+      },
+      {
+        "id": "malware",
+        "enabled": true,
+        "path": "rules/malware.json"
+      },
+      {
+        "id": "hosts_1",
+        "enabled": false,
+        "path": "rules/hosts_1.json"
+      },
+      {
+        "id": "hosts_2",
+        "enabled": false,
+        "path": "rules/hosts_2.json"
+      },
+      {
+        "id": "hosts_3",
+        "enabled": false,
+        "path": "rules/hosts_3.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+  --bg: #111318;
+  --card: #1b1e26;
+  --card-2: #232734;
+  --text: #e8eaf0;
+  --muted: #9aa0b0;
+  --accent: #4f46e5;
+  --border: #2a2e3a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header { padding: 28px 24px 8px; max-width: 760px; margin: 0 auto; }
+h1 { margin: 0; font-size: 22px; }
+.sub { color: var(--muted); font-size: 13px; }
+
+main { max-width: 760px; margin: 16px auto 48px; padding: 0 24px; display: flex; flex-direction: column; gap: 14px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+h2 { margin: 0 0 10px; font-size: 15px; }
+.hint { color: var(--muted); font-size: 12.5px; margin: 4px 0 10px; }
+
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.row:first-of-type { border-top: 0; }
+.row-title { font-weight: 600; }
+.row-desc { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+.list-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.list-row input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--accent); }
+.list-meta { flex: 1; }
+.list-name { font-weight: 600; }
+.list-sub { color: var(--muted); font-size: 12px; }
+.off-note { color: #f59e0b; font-size: 12.5px; margin: 6px 0 0; }
+
+.switch { position: relative; display: inline-block; width: 38px; height: 22px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; inset: 0; cursor: pointer;
+  background: var(--card-2); border-radius: 22px; transition: background 0.15s;
+}
+.slider::before {
+  content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px;
+  background: #fff; border-radius: 50%; transition: transform 0.15s;
+}
+.switch input:checked + .slider { background: var(--accent); }
+.switch input:checked + .slider::before { transform: translateX(16px); }
+
+.btn {
+  background: var(--card-2); color: var(--text);
+  border: 0; border-radius: 8px; padding: 7px 14px;
+  font: inherit; font-weight: 500; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.15); }
+
+a { color: #a5b4fc; }
+code { background: var(--card-2); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }

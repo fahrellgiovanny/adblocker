@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Adblocker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4f46e5" d="M12 2 4 5.5v5.7c0 4.9 3.4 9.4 8 10.8 4.6-1.4 8-5.9 8-10.8V5.5L12 2z"/>
+        <path fill="#fff" d="M10.6 14.6 7.9 11.9l1.2-1.2 1.5 1.5 4-4 1.2 1.2-5.2 5.2z"/>
+      </svg>
+      <span class="name">Open Adblocker</span>
+    </div>
+    <label class="switch" title="Toggle protection">
+      <input type="checkbox" id="protection" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <main id="main">
+    <section class="stats">
+      <div class="stat"><span class="num" id="tabBlocked">–</span><span class="lbl">this tab</span></div>
+      <div class="stat"><span class="num" id="todayBlocked">–</span><span class="lbl">today</span></div>
+      <div class="stat"><span class="num" id="totalBlocked">–</span><span class="lbl">all time</span></div>
+    </section>
+
+    <section class="site" id="siteCard" hidden>
+      <div class="site-info">
+        <span class="dot" id="siteDot"></span>
+        <span class="host" id="siteHost"></span>
+      </div>
+      <button id="pauseBtn" class="btn small"></button>
+    </section>
+
+    <p class="note" id="statsNote" hidden>
+      Per-tab counters need the extension to be loaded via “Load unpacked”.
+      Blocking still works everywhere.
+    </p>
+  </main>
+
+  <footer>
+    <button id="optionsBtn" class="btn">Settings</button>
+    <a id="repoLink" href="#" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
+    <span class="ver" id="version"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
